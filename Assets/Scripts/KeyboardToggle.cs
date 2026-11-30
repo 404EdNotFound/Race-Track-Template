@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System.Collections.Generic;
 
 public class KeyboardToggle : MonoBehaviour
 {
@@ -16,11 +17,16 @@ public class KeyboardToggle : MonoBehaviour
     private int pitStopCounter = 0;
     private int wayPointCounter = 0;
 
+    Vector3 tempSet = new Vector3(0, 0.6f, 0);
+
+    List<Vector3> waypoints = new List<Vector3>();
+    List<TextMeshPro> waypoints_ui = new List<TextMeshPro>();
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // Instantiates a reset point in case the user needs to restart wherever possible
-        temp = Instantiate(textPrefab, spawnPosition + new Vector3(0, 0.6f, 0), spawnRotation);
+        temp = Instantiate(textPrefab, spawnPosition + tempSet, spawnRotation);
         temp.text = "Spawn Position: " + spawnPosition.ToString();
     }
 
@@ -28,19 +34,28 @@ public class KeyboardToggle : MonoBehaviour
     void Update()
     {
         CoolDown();
-        Debug.Log(pitStopCounter);
-        Debug.Log(wayPointCounter);
+        CalculateWaypointDistance();
+    }
+
+    private void CalculateWaypointDistance()
+    {
+        if (waypoints == null || waypoints.Count == 0) { return; }
+
+        for (int i = 0; i < waypoints.Count; i++) 
+        {
+            float distance = Vector3.Distance(gameObject.transform.position, waypoints[i]);
+            TextMeshPro uiTemp = waypoints_ui[i];
+            uiTemp.text = "Waypoint: " + i.ToString() + distance.ToString();
+        }
     }
 
     private void CoolDown()
     {
-        if (PitCoolDown == 0) { return; }
-        PitCoolDown = Mathf.MoveTowards(PitCoolDown, 0f, Time.deltaTime);
-        Debug.Log(PitCoolDown);
+        if (PitCoolDown != 0) { PitCoolDown = Mathf.MoveTowards(PitCoolDown, 0f, Time.deltaTime); }
 
-        if (WayPointCoolDown == 0) { return; }
-        WayPointCoolDown = Mathf.MoveTowards(WayPointCoolDown, 0f, Time.deltaTime);
-        Debug.Log(WayPointCoolDown);
+        if (WayPointCoolDown != 0) { WayPointCoolDown = Mathf.MoveTowards(WayPointCoolDown, 0f, Time.deltaTime); }
+
+        return;
     }
 
     // Used to spawn a pitstop relative to the transformation of the car
@@ -62,7 +77,6 @@ public class KeyboardToggle : MonoBehaviour
     public void assignResetPoint(GameObject gameObject) {
         spawnPosition = gameObject.transform.position;
         spawnRotation = gameObject.transform.rotation;
-        Vector3 tempSet = new Vector3(0, 0.6f, 0);
 
         temp.transform.SetPositionAndRotation(spawnPosition + tempSet, spawnRotation);
         temp.text = "Spawn Position: " + spawnPosition.ToString();
@@ -75,10 +89,11 @@ public class KeyboardToggle : MonoBehaviour
         {
             spawnPosition = gameObject.transform.position;
             spawnRotation = gameObject.transform.rotation;
-            Vector3 tempSet = new Vector3(0, 0.6f, 0);
 
             TextMeshPro wayPointTemp = Instantiate(textPrefab, spawnPosition + tempSet, spawnRotation);
-            wayPointTemp.text = "WayPoint: " + Vector3.Distance(spawnPosition, textPrefab.transform.position);
+
+            waypoints.Add(wayPointTemp.transform.position - tempSet);
+            waypoints_ui.Add(wayPointTemp);
 
             WayPointCoolDown = coolDownValue;
             wayPointCounter++;
@@ -91,11 +106,6 @@ public class KeyboardToggle : MonoBehaviour
     // Respawns the car at the assigned position and rotation
     public void respawnPoint() 
     {
-        gameObject.transform.SetPositionAndRotation(spawnPosition, spawnRotation);
+        gameObject.transform.SetPositionAndRotation(temp.transform.position - tempSet, temp.transform.rotation);
     }
 }
-
-// Try to make the track editable in runtime
-// Respawn Automatically (and also try to hold the reset button for at least 2 seconds instead of continously pressing)
-// Implement Cooldown Timer for Spawning pits to prevent many pits spawning at once (same with assigning waypoints)
-// Try to calculate real time distance with these waypoints!
