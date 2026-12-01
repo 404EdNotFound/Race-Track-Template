@@ -6,6 +6,8 @@ public class KeyboardToggle : MonoBehaviour
 {
     public GameObject pitPrefab;
     public TextMeshPro textPrefab;
+    public TextMeshProUGUI Pit_cooldownTimer;
+    public TextMeshProUGUI Waypoint_cooldownTimer;
     TextMeshPro temp;
 
     public TextMeshProUGUI pit_counter_text;
@@ -54,12 +56,28 @@ public class KeyboardToggle : MonoBehaviour
 
     private void CoolDown()
     {
-        if (PitCoolDown > 0) { 
-            PitCoolDown = Mathf.MoveTowards(PitCoolDown, 0f, Time.deltaTime);}
+        //float tempCountDown = coolDownValue;
 
-        if (WayPointCoolDown > 0) { WayPointCoolDown = Mathf.MoveTowards(WayPointCoolDown, 0f, Time.deltaTime);}
+        //if (PitCoolDown != 0 || WayPointCoolDown != 0) {
+        //    tempCountDown = Mathf.MoveTowards(coolDownValue, 0f, Time.deltaTime);
+        //    cooldownTimer.text = Mathf.Round(tempCountDown).ToString();
+        //}
 
-        return;
+        if (PitCoolDown != 0) { 
+            PitCoolDown = Mathf.MoveTowards(PitCoolDown, 0f, Time.deltaTime);
+            Pit_cooldownTimer.text = "Pit Cooldown: " + "" + Mathf.Round(PitCoolDown).ToString();
+        }
+
+        if (WayPointCoolDown != 0)
+        {
+            WayPointCoolDown = Mathf.MoveTowards(WayPointCoolDown, 0f, Time.deltaTime);
+            Waypoint_cooldownTimer.text = "Waypoint Cooldown: " + "" + Mathf.Round(WayPointCoolDown).ToString();
+        }
+
+        if (Pit_cooldownTimer.text == 0.ToString()) { Pit_cooldownTimer.text = ""; }
+        if (Waypoint_cooldownTimer.text == 0.ToString()) { Waypoint_cooldownTimer.text = ""; }
+
+            return;
     }
 
     // Used to spawn a pitstop relative to the transformation of the car
