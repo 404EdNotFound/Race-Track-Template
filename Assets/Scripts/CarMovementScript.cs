@@ -3,11 +3,12 @@ using UnityEngine.InputSystem;
 
 public class CarMovementScript : MonoBehaviour
 {
+    private float angle = 90f;
     private float carSpeed = 0f;
     [SerializeField] private float maxSpeed = 5f;
     [SerializeField] private float acceleration = 5f;
-
-    private float angle = 90f;
+    [SerializeField] private bool onGround;
+    [SerializeField] private bool onTrack;
 
     PlayerInput carInput;
     InputAction carAction;
@@ -19,9 +20,6 @@ public class CarMovementScript : MonoBehaviour
     Rigidbody rb;
 
     KeyboardToggle keyboardToggle;
-
-    public bool onGround;
-    public bool onTrack;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

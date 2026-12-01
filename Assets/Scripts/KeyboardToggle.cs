@@ -8,6 +8,9 @@ public class KeyboardToggle : MonoBehaviour
     public TextMeshPro textPrefab;
     TextMeshPro temp;
 
+    public TextMeshProUGUI pit_counter_text;
+    public TextMeshProUGUI waypoint_counter_text;
+
     [SerializeField] private float coolDownValue;
     private Vector3 spawnPosition;
     private Quaternion spawnRotation;
@@ -43,17 +46,18 @@ public class KeyboardToggle : MonoBehaviour
 
         for (int i = 0; i < waypoints.Count; i++) 
         {
-            float distance = Vector3.Distance(gameObject.transform.position, waypoints[i]);
+            float distance = Mathf.Round(Vector3.Distance(gameObject.transform.position, waypoints[i]) * 10f) / 10f;
             TextMeshPro uiTemp = waypoints_ui[i];
-            uiTemp.text = "Waypoint: " + i.ToString() + distance.ToString();
+            uiTemp.text = "Waypoint " + (i+1).ToString() + ": " + distance.ToString();
         }
     }
 
     private void CoolDown()
     {
-        if (PitCoolDown != 0) { PitCoolDown = Mathf.MoveTowards(PitCoolDown, 0f, Time.deltaTime); }
+        if (PitCoolDown > 0) { 
+            PitCoolDown = Mathf.MoveTowards(PitCoolDown, 0f, Time.deltaTime);}
 
-        if (WayPointCoolDown != 0) { WayPointCoolDown = Mathf.MoveTowards(WayPointCoolDown, 0f, Time.deltaTime); }
+        if (WayPointCoolDown > 0) { WayPointCoolDown = Mathf.MoveTowards(WayPointCoolDown, 0f, Time.deltaTime);}
 
         return;
     }
@@ -68,6 +72,8 @@ public class KeyboardToggle : MonoBehaviour
             GameObject temp = Instantiate(pitPrefab, position, finalRotation);
             PitCoolDown = coolDownValue;
             pitStopCounter++;
+
+            pit_counter_text.text = "Pits: " + pitStopCounter.ToString();
         }
 
         else return;
@@ -97,6 +103,8 @@ public class KeyboardToggle : MonoBehaviour
 
             WayPointCoolDown = coolDownValue;
             wayPointCounter++;
+
+            waypoint_counter_text.text = "Waypoints: " + wayPointCounter.ToString();
         }
 
         else return;
