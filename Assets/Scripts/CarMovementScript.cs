@@ -3,13 +3,21 @@ using UnityEngine.InputSystem;
 
 public class CarMovementScript : MonoBehaviour
 {
+    // Defines the speed and turning rate for the car
     private float angle = 90f;
     private float carSpeed = 0f;
+
+    [Header("Speed and Change of acceleration!")]
+
     [SerializeField] private float maxSpeed = 5f;
     [SerializeField] private float acceleration = 5f;
+
+    [Header("Checks for Ground and Track!")]
+
     [SerializeField] private bool onGround;
     [SerializeField] private bool onTrack;
 
+    // Defines of inputs actions for the player
     PlayerInput carInput;
     InputAction carAction;
     InputAction carRotate;
@@ -17,7 +25,8 @@ public class CarMovementScript : MonoBehaviour
     InputAction markPointAction;
     InputAction spawnPointAction;
     InputAction assignWayPoint;
-    Rigidbody rb;
+
+    Rigidbody rb; // Rb defined for the Rigidbody component for the car!
 
     KeyboardToggle keyboardToggle;
 
@@ -34,7 +43,7 @@ public class CarMovementScript : MonoBehaviour
         spawnPointAction = carInput.actions.FindAction("ResetPoint");
         assignWayPoint = carInput.actions.FindAction("AssignWayPoint");
 
-        keyboardToggle = FindAnyObjectByType<KeyboardToggle>();
+        keyboardToggle = FindAnyObjectByType<KeyboardToggle>(); // Calls the Keyboard toggle Script at Runtime
 }
 
     private void FixedUpdate()
@@ -80,7 +89,7 @@ public class CarMovementScript : MonoBehaviour
 
     }
 
-    // Used for rotation of the car!
+    // Used for rotation of the car whilst its moving!
     void RotateCar()
     {
         if (carSpeed == 0f) return;

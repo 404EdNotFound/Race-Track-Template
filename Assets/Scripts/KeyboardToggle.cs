@@ -4,26 +4,40 @@ using System.Collections.Generic;
 
 public class KeyboardToggle : MonoBehaviour
 {
+    // Prefabs defined
+    [Header("Prefabs!")]
+
     public GameObject pitPrefab;
     public TextMeshPro textPrefab;
+
+    // Text shown onto here
+    [Header("UI Texts")]
+
     public TextMeshProUGUI Pit_cooldownTimer;
     public TextMeshProUGUI Waypoint_cooldownTimer;
-    TextMeshPro temp;
+
+    TextMeshPro temp; // Used for spawning temporary text for the Respawn Point!
+    Vector3 tempSet = new Vector3(0, 0.6f, 0); //Offset for the Respawn Point
 
     public TextMeshProUGUI pit_counter_text;
     public TextMeshProUGUI waypoint_counter_text;
 
-    [SerializeField] private float coolDownValue;
+    [Header("Cooldown Timer!")]
+
+    [SerializeField] private float coolDownValue; // Used to set the cooldown value for both the pits and the waypoints (currently static)
+
     private Vector3 spawnPosition;
     private Quaternion spawnRotation;
 
+    // Cooldown Values defined for the Pitstop and the Waypoint!
     private float PitCoolDown = 0f;
     private float WayPointCoolDown = 0f;
+
+    // Counters to keep track of how many Pit Stops and Waypoints have been assigned!
     private int pitStopCounter = 0;
     private int wayPointCounter = 0;
 
-    Vector3 tempSet = new Vector3(0, 0.6f, 0);
-
+    // Lists for Waypoints and the text shown (also useful for keeping track of Waypoints and their distance values)
     List<Vector3> waypoints = new List<Vector3>();
     List<TextMeshPro> waypoints_ui = new List<TextMeshPro>();
 
@@ -42,6 +56,7 @@ public class KeyboardToggle : MonoBehaviour
         CalculateWaypointDistance();
     }
 
+    // Used to calculate the distance between the Game Object attached to the script and the position of the Spawned Waypoint!
     private void CalculateWaypointDistance()
     {
         if (waypoints == null || waypoints.Count == 0) { return; }
@@ -49,11 +64,11 @@ public class KeyboardToggle : MonoBehaviour
         for (int i = 0; i < waypoints.Count; i++) 
         {
             float distance = Mathf.Round(Vector3.Distance(gameObject.transform.position, waypoints[i]) * 10f) / 10f;
-            TextMeshPro uiTemp = waypoints_ui[i];
-            uiTemp.text = "Waypoint " + (i+1).ToString() + ": " + distance.ToString();
+            waypoints_ui[i].text = "Waypoint " + (i + 1).ToString() + ": " + distance.ToString();
         }
     }
 
+    // Used to set a Cooldown Timer for Spawning Pits and Waypoints to prevent infinite spawning of both!
     private void CoolDown()
     {
         //float tempCountDown = coolDownValue;
