@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,8 +8,11 @@ public class CarMovementScript : MonoBehaviour
     private float angle = 90f;
     private float carSpeed = 0f;
 
+    public TextMeshProUGUI CarSpeed;
+
     [Header("Speed and Change of acceleration!")]
 
+    // Set as initial Values in the editor (can be changed in Run Time)
     [SerializeField] private float maxSpeed = 5f;
     [SerializeField] private float acceleration = 5f;
 
@@ -52,6 +56,13 @@ public class CarMovementScript : MonoBehaviour
         MoveCar();
         RotateCar();
         keyboardTriggers();
+
+        // Clamping Values when the user plans to set the Maximum Speed and Acceleration (since Car moves on constant acceleration)
+        if (maxSpeed >= 10f) { maxSpeed = 10f; } else if (maxSpeed <= 0) { maxSpeed = 0; }
+
+        if (acceleration >= 10f) { acceleration = 10f; } else if (acceleration < 0) { acceleration = 0; }
+
+        CarSpeed.text = "Speed: " + (Mathf.Round(carSpeed * 10f) / 10f).ToString();
     }
 
     // Collision triggers as the Car as a Box Collider, used to check whether the car is on the track or the ground
@@ -113,6 +124,7 @@ public class CarMovementScript : MonoBehaviour
         }
 
         if (spawnPointAction.IsPressed() || (!onGround && !onTrack)) {
+            carSpeed = 0f; // Prevents the car moving when respawning to a certain position!
             keyboardToggle.respawnPoint();
         }
     }

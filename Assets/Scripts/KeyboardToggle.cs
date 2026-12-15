@@ -71,13 +71,6 @@ public class KeyboardToggle : MonoBehaviour
     // Used to set a Cooldown Timer for Spawning Pits and Waypoints to prevent infinite spawning of both!
     private void CoolDown()
     {
-        //float tempCountDown = coolDownValue;
-
-        //if (PitCoolDown != 0 || WayPointCoolDown != 0) {
-        //    tempCountDown = Mathf.MoveTowards(coolDownValue, 0f, Time.deltaTime);
-        //    cooldownTimer.text = Mathf.Round(tempCountDown).ToString();
-        //}
-
         if (PitCoolDown != 0) { 
             PitCoolDown = Mathf.MoveTowards(PitCoolDown, 0f, Time.deltaTime);
             Pit_cooldownTimer.text = "Pit Cooldown: " + "" + Mathf.Round(PitCoolDown).ToString();
@@ -89,8 +82,8 @@ public class KeyboardToggle : MonoBehaviour
             Waypoint_cooldownTimer.text = "Waypoint Cooldown: " + "" + Mathf.Round(WayPointCoolDown).ToString();
         }
 
-        if (Pit_cooldownTimer.text == 0.ToString()) { Pit_cooldownTimer.text = ""; }
-        if (Waypoint_cooldownTimer.text == 0.ToString()) { Waypoint_cooldownTimer.text = ""; }
+        if (PitCoolDown == 0f) { Pit_cooldownTimer.text = ""; }
+        if (WayPointCoolDown == 0f) { Waypoint_cooldownTimer.text = ""; }
 
             return;
     }
