@@ -7,15 +7,15 @@ public class CarMovementScript : MonoBehaviour
     // Defines the speed and turning rate for the car
     private float angle = 90f;
     private float carSpeed = 0f;
+    private float acceleration = 5f;
 
     public TextMeshProUGUI CarSpeed;
 
-    [Header("Speed and Change of acceleration!")]
+    [Header("Speed (minimum is 0, maximum is 10) ")]
 
     // Set as initial Values in the editor (can be changed in Run Time)
     [SerializeField] private float maxSpeed = 5f;
-    [SerializeField] private float acceleration = 5f;
-
+  
     [Header("Checks for Ground and Track!")]
 
     [SerializeField] private bool onGround;
@@ -57,26 +57,21 @@ public class CarMovementScript : MonoBehaviour
         RotateCar();
         keyboardTriggers();
 
-        // Clamping Values when the user plans to set the Maximum Speed and Acceleration (since Car moves on constant acceleration)
+        // Clamping Values when the user plans to set the Maximum Speed
         if (maxSpeed >= 10f) { maxSpeed = 10f; } else if (maxSpeed <= 0) { maxSpeed = 0; }
-
-        if (acceleration >= 10f) { acceleration = 10f; } else if (acceleration < 0) { acceleration = 0; }
-
-        CarSpeed.text = "Speed: " + (Mathf.Round(carSpeed * 10f) / 10f).ToString();
+        CarSpeed.text = "Speed: " + Mathf.Abs((Mathf.Round(carSpeed * 10f) / 10f)).ToString(); // Displays the Speed going forward and backwards
     }
 
     // Collision triggers as the Car as a Box Collider, used to check whether the car is on the track or the ground
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Ground")) { onGround = true; }
-
         if (collision.gameObject.CompareTag("Track")) { onTrack = true; }
     }
 
     private void OnCollisionExit(Collision collision)
     {
         if (collision.gameObject.CompareTag("Ground")) { onGround = false; }
-
         if (collision.gameObject.CompareTag("Track")) { onTrack = false; }
     }
 

@@ -1637,7 +1637,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarMovementScript
   CarSpeed: {fileID: 1855084729}
   maxSpeed: 5
-  acceleration: 5
   onGround: 0
   onTrack: 0
 --- !u!114 &1841443201

@@ -22,7 +22,7 @@ public class KeyboardToggle : MonoBehaviour
     public TextMeshProUGUI pit_counter_text;
     public TextMeshProUGUI waypoint_counter_text;
 
-    [Header("Cooldown Timer!")]
+    [Header("Cooldown Timer! (Minimum is 5 seconds) ")]
 
     [SerializeField] private float coolDownValue; // Used to set the cooldown value for both the pits and the waypoints (currently static)
 
@@ -54,6 +54,8 @@ public class KeyboardToggle : MonoBehaviour
     {
         CoolDown();
         CalculateWaypointDistance();
+
+        if (coolDownValue <= 5) { coolDownValue = 5; }
     }
 
     // Used to calculate the distance between the Game Object attached to the script and the position of the Spawned Waypoint!
@@ -114,7 +116,7 @@ public class KeyboardToggle : MonoBehaviour
         temp.text = "Spawn Position: " + spawnPosition.ToString();
     }
 
-    // Used to assign a waypoint
+    // Used to assign a waypoint to see how far the car is from that particular waypoint
     public void assignWayPoint(GameObject gameObject)
     {
         if (WayPointCoolDown == 0)
